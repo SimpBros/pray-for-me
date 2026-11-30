@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Build requests.json
@@ -23,9 +25,34 @@ jobs:
           STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
           PAYMENT_LINK_ID: ${{ vars.PAYMENT_LINK_ID }}
         run: python sync.py
-      - name: Commit if changed
+      - name: Commit if changed on main
         run: |
           git config user.name "wall-bot"
           git config user.email "wall-bot@users.noreply.github.com"
           git add requests.json
-          git diff --cached --quiet || (git commit -m "Update prayer wall" && git push)
+          if git diff --cached --quiet; then
+            echo "No change on main."
+          else
+            git commit -m "Update prayer wall"
+            git push
+          fi
+      - name: Copy requests.json to gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "wall-bot"
+          git config user.email "wall-bot@users.noreply.github.com"
+          if ! git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null; then
+            echo "No gh-pages branch yet."
+            exit 0
+          fi
+          cp requests.json /tmp/requests.json
+          git fetch origin gh-pages
+          git switch --detach origin/gh-pages
+          cp /tmp/requests.json requests.json
+          git add requests.json
+          if git diff --cached --quiet; then
+            echo "No change on gh-pages."
+          else
+            git commit -m "Update prayer wall"
+            git push origin HEAD:gh-pages
+          fi

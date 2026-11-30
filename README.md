@@ -1,6 +1,6 @@
 # Pray For Me
 
-A public prayer-candle wall. Anyone can post a prayer request for free. Other people may light a candle on that request for $1. The site is the GitHub Pages deploy of `site/`. Wall data lives in `requests.json` on `main`, written by `.github/workflows/sync.yml`.
+A public prayer-candle wall. Anyone can post a prayer request for free. Other people may light a candle on that request for $1. The public site is the `gh-pages` branch (the contents of `site/`, plus `requests.json`). Wall data is written to `requests.json` on `main` by `.github/workflows/sync.yml`, which also copies that file to `gh-pages`.
 
 Live: https://simpbros.github.io/pray-for-me/
 
