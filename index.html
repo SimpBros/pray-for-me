@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pray For Me — Light a candle for someone</title>
+<meta name="description" content="Post a prayer request for free. Others may light a $1 candle on it and share the link so friends can gather around the same request. A small public keepsake, not a donation.">
+<meta property="og:title" content="Pray For Me — Light a candle for someone">
+<meta property="og:description" content="Post a prayer for free. Light a candle for $1. Share the request so people can gather around it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simpbros.github.io/pray-for-me/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pray For Me — Light a candle for someone">
+<meta name="twitter:description" content="Post a prayer for free. Light a candle for $1. Share the request so people can gather around it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2316110d'/><text y='.82em' x='50%' text-anchor='middle' font-size='64'>🕯</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="season" id="season" hidden>This Christmas, light a candle for someone you love.</div>
+
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="candle-hero" aria-hidden="true">
+      <div class="votive">
+        <div class="halo"></div>
+        <div class="flame"><span class="flame-inner"></span></div>
+        <div class="wick"></div>
+        <div class="wax"></div>
+        <div class="holder"></div>
+      </div>
+    </div>
+    <span class="kicker">Pray For Me</span>
+    <h1>A candle for<br><em>the ones you carry.</em></h1>
+    <p class="sub">Post a prayer request for free. Others may light a $1 candle on it, and you can share the link so friends can gather around the same request.</p>
+    <figure class="verse">
+      <blockquote id="heroVerse"></blockquote>
+      <figcaption id="heroCite"></figcaption>
+    </figure>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="sReq">0</b><span>prayer requests</span></div>
+      <div class="stat"><b id="sCandles">0</b><span>candles lit</span></div>
+      <div class="stat" id="statSeason"><b id="sMonth">0</b><span id="sMonthLbl">candles this month</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#ask">Post a prayer · Free</a>
+      <a class="btn btn-ghost" href="#wall">See the wall</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap steps" id="how">
+    <ol>
+      <li><b>Ask.</b> Write a short request with a first name, or post as Anonymous. It’s free.</li>
+      <li><b>We review it.</b> Nothing appears on the wall until a person has read it.</li>
+      <li><b>Light and share.</b> Others may light a $1 candle on it, and the link lets friends add theirs.</li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="ask">
+    <div class="give">
+      <div class="formcard">
+        <h2>Post a prayer · Free</h2>
+        <p class="legend">First name only, or Anonymous. Keep it short and public-appropriate — no last names, addresses, or anything you wouldn’t want seen. You’ll finish on GitHub (a free account). The request is reviewed before it appears on the wall.</p>
+
+        <label for="who">First name</label>
+        <input id="who" type="text" maxlength="30" placeholder="Maria" autocomplete="given-name" aria-describedby="whoHint">
+        <div class="hint" id="whoHint">Up to 30 characters. Or check the box below.</div>
+        <label class="check"><input id="anon" type="checkbox"> Post as Anonymous</label>
+
+        <label for="category">Category <span class="opt">(optional)</span></label>
+        <select id="category">
+          <option value="other">Other</option>
+          <option value="health">Health</option>
+          <option value="family">Family</option>
+          <option value="finances">Finances</option>
+          <option value="grief">Grief</option>
+          <option value="work">Work</option>
+        </select>
+
+        <label for="request">The request</label>
+        <textarea id="request" maxlength="160" rows="3" placeholder="Please pray for my mom’s surgery this week."></textarea>
+        <div class="hint"><span id="reqCount">0</span>/160</div>
+
+        <a id="post" class="btn" href="#" rel="noopener">Post this request · Free</a>
+        <div class="fine">You’ll be asked to sign in to GitHub to send it. That is the free way this wall takes requests — there is no charge to post. Requests are reviewed before they appear; nothing is published automatically.</div>
+      </div>
+
+      <aside class="preview-pane" aria-live="polite">
+        <div class="legend">Preview of the card on the wall</div>
+        <article class="card preview" id="liveCard"></article>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" id="featured" hidden>
+    <div class="featured" id="featuredBox"></div>
+  </section>
+
+  <section class="wrap" id="wall">
+    <div class="walltools">
+      <div>
+        <h2>The wall</h2>
+        <div class="legend">Approved requests, newest first. Light a candle, or share the link so others can.</div>
+      </div>
+      <div class="tools">
+        <label class="sr-only" for="filter">Category</label>
+        <select id="filter">
+          <option value="">All categories</option>
+          <option value="health">Health</option>
+          <option value="family">Family</option>
+          <option value="finances">Finances</option>
+          <option value="grief">Grief</option>
+          <option value="work">Work</option>
+          <option value="other">Other</option>
+        </select>
+        <input id="find" type="search" placeholder="Find a name or request…" aria-label="Find a name or request">
+      </div>
+    </div>
+    <div class="cards" id="cards"><div class="empty">The first candle is waiting. Be the first to post a prayer — it’s free, and it appears here after a short review.</div></div>
+    <div class="more"><button class="morebtn" id="moreBtn" type="button" hidden></button></div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Is posting a prayer really free?</summary><p>Yes. You write a short request and send it through a GitHub issue (free account). There is no charge to post. It is reviewed by a person before it appears on this wall.</p></details>
+    <details><summary>What do I get when I light a candle?</summary><p>For $1, one candle is added to the count on that public request, usually within about 15 minutes, after a quick review. You can light up to 25 at once. You also get a shareable link and image so you can invite others — for example, “Light a candle for my mom.” It’s a novelty and a keepsake. That’s it.</p></details>
+    <details><summary>Is this a donation, a church, or a prayer service?</summary><p>No. This is not a donation, not a ministry, not a church, and not a charity, and nothing is tax-deductible. The site does not promise that a particular person will pray, or that a prayer will be answered. You’re posting a public request, or buying a candle count on one.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Payments for candles are non-refundable. If a candle can’t be added because the request number is missing or the text breaks the rules, you can email us the request number to use instead.</p></details>
+    <details><summary>When does a request or a candle show up?</summary><p>After a person reviews it, usually within about 15 minutes of that review (and of payment, for candles). We’ll put up only requests and candles that follow the rules.</p></details>
+    <details><summary>What isn’t allowed?</summary><p>No profanity, slurs or hate, no links or web addresses, no @handles or promo, no last names or private details, and no pretending to be someone you’re not. We also don’t allow mocking of faith or of anyone named in a request. We decide what goes up, and we may edit or remove any request or candle at any time.</p></details>
+    <details><summary>Why GitHub?</summary><p>It’s a no-cost way to collect requests and review them before they appear. Your GitHub issue is public, which is why we ask for a first name only and a short request. The wall itself only shows requests that have been approved.</p></details>
+    <details><summary>What is “most prayed for”?</summary><p>Each calendar month (Central Time), the request that receives the most candles that month is highlighted at the top of the wall. The highlight resets with the new month. There is no prize.</p></details>
+    <details><summary>Which Bible translation is the verse?</summary><p>The encouragement on this page is Philippians 4:6 from the Berean Standard Bible (BSB), which has been dedicated to the public domain. We cite it as BSB.</p></details>
+    <details><summary>Will the wall stay up forever?</summary><p>That’s the plan, but it’s a website and we can’t promise forever. Full rules are in the <a href="terms.html">Terms</a>.</p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div id="contactLine" hidden>Questions? <a id="contact" href="#">Email us</a> · <a href="terms.html">Terms</a></div>
+  <div id="termsOnly">Questions? See the <a href="terms.html">Terms</a>.</div>
+  <div class="footline">Pray For Me is a novelty and a keepsake. Not a donation, not a charity, not a prayer service. Candle payments are non-refundable.</div>
+  <div class="footline">Scripture quotations are from the Berean Standard Bible (BSB), public domain.</div>
+</footer>
+
+<div class="modal" id="lightModal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="lightTitle">
+    <button class="close" id="lightClose" type="button" aria-label="Close">×</button>
+    <h2 id="lightTitle">Light a candle</h2>
+    <p class="legend" id="lightLead"></p>
+    <div id="lightPreview"></div>
+    <label for="lightQty">How many candles?</label>
+    <div class="qtyrow">
+      <button type="button" class="qtybtn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+      <input id="lightQty" type="number" min="1" max="25" value="1" inputmode="numeric">
+      <button type="button" class="qtybtn" id="qtyPlus" aria-label="Increase quantity">+</button>
+      <span class="hint" id="qtyHint">$1 each.</span>
+    </div>
+    <a id="buy" class="btn" href="#wall" rel="noopener">Opens soon · $1</a>
+    <div class="fine">Secure checkout by Stripe. Candles go up after a quick review, usually within about 15 minutes. This is a novelty keepsake, not a donation or a charity, and payments are non-refundable.</div>
+  </div>
+</div>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close" id="shareClose" type="button" aria-label="Close">×</button>
+    <h2 id="shareTitle">Share this request</h2>
+    <p class="legend" id="shareLead"></p>
+    <img id="shareImg" alt="Shareable prayer card" width="540" height="675">
+    <div class="share" id="shareBtns"></div>
+  </div>
+</div>
+
+<script src="wall.js"></script>
+</body>
+</html>
