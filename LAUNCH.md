@@ -19,6 +19,16 @@ The wall starts empty. There are no seed or sample prayers.
 4. `.github/workflows/sync.yml` runs every 10 minutes (and when an issue is labeled). It collects approved issues plus paid Stripe candle checkouts, runs the same filters again, and commits `requests.json`. The site reads that file from raw.githubusercontent.com and refreshes every 2 minutes.
 5. Held items never appear in the public file; only a count does. Details are in the Actions log. Use `overrides.json` to correct or block one.
 
+## GitHub Pages (one-time, no spend)
+The repo and workflows are in place. The first “Deploy site” run uploaded the site artifact, then failed with HTTP 404 because Pages is not enabled yet. The Actions `GITHUB_TOKEN` cannot turn Pages on (403: resource not accessible by integration). This is the same one-time settings click used for the other SimpBros github.io sites.
+
+1. Open https://github.com/SimpBros/pray-for-me/settings/pages
+2. Under Build and deployment, set Source to **GitHub Actions** and save.
+3. Re-run the **Deploy site** workflow (Actions tab → Deploy site → latest run → Re-run, or Run workflow).
+4. The live URL should be https://simpbros.github.io/pray-for-me/ usually within a minute or two.
+
+This executor cannot open the GitHub settings UI. A browser agent already signed in as SimpBros can do the click; Nate does not need to be involved unless that sign-in is missing.
+
 ## Nate’s remaining steps
 
 ### 1. Stripe (required before anyone can pay)
