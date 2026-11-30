@@ -1,0 +1,31 @@
+name: Sync requests and candles
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+  issues:
+    types: [labeled, unlabeled, edited]
+permissions:
+  contents: write
+  issues: read
+concurrency: { group: sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build requests.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+          PAYMENT_LINK_ID: ${{ vars.PAYMENT_LINK_ID }}
+        run: python sync.py
+      - name: Commit if changed
+        run: |
+          git config user.name "wall-bot"
+          git config user.email "wall-bot@users.noreply.github.com"
+          git add requests.json
+          git diff --cached --quiet || (git commit -m "Update prayer wall" && git push)
